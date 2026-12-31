@@ -125,7 +125,6 @@ The Code Rush gameplay issue is pending further development.
 ## Collaboration
 
 - Use separate branches for development.
-- Submit changes through pull requests.
 - Avoid pushing unfinished changes directly to `main`.
 - Never commit environment files or credentials.
 - Coordinate database and Edge Function changes with the project administrator.
