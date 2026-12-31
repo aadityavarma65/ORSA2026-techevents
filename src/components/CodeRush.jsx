@@ -260,12 +260,31 @@ const CodeRush = ({ onBack, onFinish }) => {
                             onLogin={() => {
                                 let bank = CODE_RUSH_SET_1;
                                 if (formData.course === 'B.TECH' && (formData.branch === 'CSE' || formData.branch === 'CSM' || formData.branch === 'CSD')) {
-                                    const year = parseInt(formData.year);
+                                    const year = parseInt(formData.year, 10);
                                     if (year > 1) {
                                         bank = CODE_RUSH_SET_2;
                                     }
                                 }
+
+                                const rawQuestions = bank[formData.language] || [];
+                                if (rawQuestions.length === 0) {
+                                    setMsg({ text: `NO CHALLENGES AVAILABLE FOR ${formData.language.toUpperCase()}`, type: 'error' });
+                                    setTimeout(() => setMsg({ text: '', type: '' }), 3000);
+                                    return;
+                                }
+
+                                const shuffled = [...rawQuestions].sort(() => Math.random() - 0.5);
                                 setQuestionBank(bank);
+                                setCurrentQuestions(shuffled);
+                                setCurrentIdx(0);
+                                setScore(0);
+                                setAttempts(0);
+                                setUserCode('');
+                                setTimer(0);
+                                setWarningCount(0);
+                                setSubmissionStatus('idle');
+                                setSubmissionError('');
+                                hasSubmittedRef.current = false;
                                 setStartTime(Date.now());
                                 setPhase('game');
                             }}
@@ -305,7 +324,7 @@ const CodeRush = ({ onBack, onFinish }) => {
                         <div className="lg:col-span-12 flex justify-between items-center bg-[#0a0a0f] p-6 rounded-3xl border border-white/5 backdrop-blur-xl">
                             <div>
                                 <h1 className="text-2xl font-black gaming-font italic text-emerald-600 tracking-tighter">TASK_{currentIdx + 1}</h1>
-                                <p className="text-[10px] text-gray-500 font-mono tracking-widest uppercase">{currentQuestions[currentIdx].title} :: {formData.language}</p>
+                                <p className="text-[10px] text-gray-500 font-mono tracking-widest uppercase">{currentQuestions[currentIdx]?.title || 'LOADING'} :: {formData.language}</p>
                             </div>
                             <div className="flex gap-8 items-center">
                                 <div className="px-6 py-2 bg-black/60 rounded-xl border border-emerald-600/20 flex items-center gap-4 text-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.1)]">
@@ -334,7 +353,7 @@ const CodeRush = ({ onBack, onFinish }) => {
                                 <div className="absolute top-0 left-0 w-1 h-full bg-emerald-600" />
                                 <h3 className="text-emerald-500 font-black gaming-font text-xs uppercase tracking-widest mb-4">SPECIFICATIONS</h3>
                                 <p className="text-lg text-gray-200 leading-relaxed font-medium italic">
-                                    "{currentQuestions[currentIdx].prompt}"
+                                    "{currentQuestions[currentIdx]?.prompt || ''}"
                                 </p>
                                 <div className="mt-8 pt-8 border-t border-white/5">
                                     <div className="flex items-center gap-3 text-gray-500 mb-4">
