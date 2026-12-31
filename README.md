@@ -132,7 +132,7 @@ The Code Rush gameplay issue is pending further development.
 
 ## License
 
-This project was developed for ORSA-26 technical events at Global Institute of
+This project was developed by previous year technical team for ORSA-26 technical events at Global Institute of
 Engineering and Technology.
 
 ```
