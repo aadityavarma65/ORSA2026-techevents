@@ -40,7 +40,7 @@ registration, game scoring, result submission and an administrator dashboard.
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone REPOSITORY_URL
 cd ORSA-TECH-EVENTS
 ```
 
@@ -131,8 +131,8 @@ The Code Rush gameplay issue is pending further development.
 
 ## License
 
-This project was developed by previous year technical team for ORSA-26 technical events at Global Institute of
-Engineering and Technology.
+This project was developed by previous year technical team for ORSA-26 technical
+events at Global Institute of Engineering and Technology.
 
 ```
 ```
